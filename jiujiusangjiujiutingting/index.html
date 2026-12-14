@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>久久嗓久久婷婷视频在线看免费_久久嗓婷婷视频免费观看_久久嗓在线视频平台</title>
+<meta name="description" content="久久嗓久久婷婷视频在线看免费，提供久久嗓婷婷视频免费在线观看入口、内容分区介绍与播放指南，覆盖久久嗓热门视频与高频观看需求，无需下载即可在线看。">
+<meta name="keywords" content="久久嗓,久久婷婷视频,视频在线看免费,久久嗓视频,免费在线观看">
+<meta name="theme-color" content="#1f3b73">
+<meta name="author" content="久久嗓视频在线平台">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#1f3b73;
+    --brand-2:#2f6fd0;
+    --brand-3:#5ac8c0;
+    --accent:#e8a33d;
+    --ink:#1b2233;
+    --ink-2:#41506b;
+    --ink-3:#6b7894;
+    --line:#dfe6f2;
+    --bg:#f5f8fd;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(24,45,90,.08);
+    --shadow-hover:0 18px 44px rgba(24,45,90,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{color:var(--brand)}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;color:var(--ink)}
+  h1{font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.5px}
+  h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}
+  h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+  p{margin:0 0 1em;color:var(--ink-2)}
+  ul{margin:0 0 1em;padding-left:1.2em;color:var(--ink-2)}
+  .wrap{width:92%;max-width:1180px;margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;border-radius:0 0 10px 0;z-index:999}
+  .skip:focus{left:0}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;gap:1rem;
+    min-height:66px;
+  }
+  .logo{
+    font-weight:800;font-size:1.25rem;letter-spacing:1px;
+    color:var(--brand);white-space:nowrap;
+    display:flex;align-items:center;gap:.5em;
+  }
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--brand-3);box-shadow:0 0 0 4px rgba(90,200,192,.22)}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+  nav.main a{
+    display:block;padding:.5em .85em;border-radius:10px;
+    color:var(--ink-2);font-size:.95rem;font-weight:500;
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:#eaf1fd;color:var(--brand)}
+  .nav-cta{
+    background:var(--brand);color:#fff!important;border-radius:10px;padding:.55em 1em!important;
+  }
+  .nav-cta:hover{background:var(--brand-2);color:#fff!important}
+  .burger{
+    display:none;margin-left:auto;
+    width:44px;height:44px;border:1px solid var(--line);border-radius:10px;
+    background:#fff;cursor:pointer;align-items:center;justify-content:center;
+    flex-direction:column;gap:5px;
+  }
+  .burger span{display:block;width:20px;height:2px;background:var(--brand);border-radius:2px;transition:transform .25s,opacity .25s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 420px at 82% -12%,rgba(90,200,192,.28),transparent 62%),
+      radial-gradient(900px 420px at 6% 0%,rgba(47,111,208,.20),transparent 60%),
+      linear-gradient(160deg,#f9fbff 0%,#eef4fe 100%);
+    padding:3.4rem 0 3rem;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:.45em;
+    background:#e3edfd;color:var(--brand);
+    font-size:.82rem;font-weight:600;letter-spacing:.5px;
+    padding:.35em .85em;border-radius:999px;margin-bottom:1rem;
+  }
+  .badge i{width:8px;height:8px;background:var(--brand-3);border-radius:50%;display:inline-block}
+  .hero h1 em{font-style:normal;color:var(--brand-2)}
+  .hero p.lead{font-size:clamp(1rem,1.5vw,1.1rem);max-width:38em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+  .btn{
+    display:inline-block;padding:.72em 1.4em;border-radius:12px;
+    font-weight:600;font-size:.98rem;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s,box-shadow .2s,background .2s,color .2s;
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,59,115,.24)}
+  .btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,111,208,.32)}
+  .btn-ghost{background:#fff;color:var(--brand);border-color:#cad9f0}
+  .btn-ghost:hover{background:#eef4fe;transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+  .hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand);letter-spacing:.5px}
+  .hero-stats div span{font-size:.85rem;color:var(--ink-3)}
+  .hero-visual{position:relative}
+  .hero-visual img{border-radius:22px;box-shadow:var(--shadow-hover);aspect-ratio:4/3;object-fit:cover}
+  .float-chip{
+    position:absolute;left:-14px;bottom:18px;
+    background:#fff;border-radius:14px;padding:.7em 1em;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:.6em;
+    font-size:.86rem;font-weight:600;color:var(--brand);
+  }
+  .float-chip strong{color:var(--accent);font-size:1.05rem}
+
+  /* Section base */
+  section{padding:3.2rem 0}
+  .sec-head{max-width:760px;margin-bottom:1.8rem}
+  .sec-head .kicker{
+    font-size:.82rem;font-weight:700;letter-spacing:1.5px;color:var(--brand-3);
+    text-transform:uppercase;margin-bottom:.4rem;display:block;
+  }
+
+  /* Cards grid */
+  .grid{display:grid;gap:1.4rem}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c9dbf5}
+  .card .ico{
+    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand-2),var(--brand-3));
+    margin-bottom:.9rem;font-size:1rem;
+  }
+  .card h3{margin-bottom:.35em}
+  .card p{font-size:.95rem;margin-bottom:0}
+
+  /* Filter / search */
+  .filter-bar{
+    display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+    margin-bottom:1.4rem;background:#fff;border:1px solid var(--line);
+    padding:.9rem 1rem;border-radius:14px;box-shadow:var(--shadow);
+  }
+  .filter-bar input[type="search"]{
+    flex:1 1 220px;min-width:180px;
+    padding:.65em .9em;border:1px solid #cfdcef;border-radius:10px;
+    font-family:inherit;font-size:.95rem;color:var(--ink);background:#fbfdff;
+  }
+  .filter-bar input[type="search"]:focus{outline:2px solid var(--brand-3);outline-offset:1px;border-color:var(--brand-3)}
+  .tag{
+    border:1px solid #cfdcef;background:#fff;color:var(--ink-2);
+    padding:.45em .95em;border-radius:999px;font-size:.86rem;cursor:pointer;
+    font-family:inherit;transition:background .18s,color .18s,border-color .18s;
+  }
+  .tag:hover{background:#eef4fe;border-color:var(--brand-2);color:var(--brand)}
+  .tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .no-result{
+    display:none;text-align:center;padding:2rem 1rem;color:var(--ink-3);
+    background:#fff;border:1px dashed #cfdcef;border-radius:14px;
+  }
+  .no-result.show{display:block}
+
+  /* Video list cards */
+  .vcard{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+    transition:transform .22s,box-shadow .22s;
+    display:flex;flex-direction:column;
+  }
+  .vcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+  .vcard .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dde7f6}
+  .vcard .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .vcard:hover .thumb img{transform:scale(1.06)}
+  .vcard .dur{
+    position:absolute;right:10px;bottom:10px;background:rgba(12,24,48,.78);color:#fff;
+    font-size:.76rem;padding:.15em .55em;border-radius:6px;letter-spacing:.5px;
+  }
+  .vcard .body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
+  .vcard h3{font-size:1.05rem;margin-bottom:.35em}
+  .vcard p{font-size:.9rem;margin-bottom:.9rem;flex:1}
+  .vmeta{display:flex;gap:.9rem;font-size:.8rem;color:var(--ink-3);margin-bottom:.85rem;flex-wrap:wrap}
+  .vmeta span{display:inline-flex;align-items:center;gap:.3em}
+  .card-actions{display:flex;gap:.55rem;flex-wrap:wrap}
+  .act{
+    border:1px solid #cfdcef;background:#fff;color:var(--ink-2);
+    border-radius:9px;padding:.4em .8em;font-size:.85rem;cursor:pointer;
+    font-family:inherit;transition:all .18s;display:inline-flex;align-items:center;gap:.35em;
+  }
+  .act:hover{border-color:var(--brand-2);color:var(--brand)}
+  .act.on{background:#e3edfd;border-color:var(--brand-2);color:var(--brand);font-weight:600}
+  .act.liked{background:#fdecec;border-color:#f0a7a7;color:#c0392b}
+
+  /* Feature split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+  .split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+  .checklist{list-style:none;padding:0;margin:0 0 1.2rem}
+  .checklist li{
+    position:relative;padding-left:1.9em;margin-bottom:.7em;color:var(--ink-2);
+  }
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;top:0;
+    width:1.35em;height:1.35em;border-radius:50%;
+    background:#e0f3f1;color:#1f8f86;font-size:.85em;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* Table */
+  .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.94rem}
+  th,td{padding:.85em 1em;text-align:left;border-bottom:1px solid var(--line);color:var(--ink-2)}
+  th{background:#eef4fe;color:var(--brand);font-weight:700;font-size:.9rem;letter-spacing:.4px;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#f8fbff}
+
+  /* FAQ */
+  .faq{max-width:880px}
+  .faq-item{
+    background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;
+    overflow:hidden;transition:box-shadow .2s,border-color .2s;
+  }
+  .faq-item[open]{box-shadow:var(--shadow);border-color:#c9dbf5}
+  .faq-item summary{
+    cursor:pointer;padding:1rem 1.15rem;font-weight:600;color:var(--ink);
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";color:var(--brand-2);font-size:1.3rem;font-weight:700;transition:transform .2s}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item .ans{padding:0 1.15rem 1.05rem;font-size:.95rem;color:var(--ink-2)}
+
+  /* Comments */
+  .comment-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem;box-shadow:var(--shadow)}
+  .comment-list{list-style:none;padding:0;margin:1rem 0 0}
+  .comment-list li{
+    padding:.85rem 0;border-top:1px dashed var(--line);font-size:.93rem;color:var(--ink-2);
+  }
+  .comment-list li strong{color:var(--brand);margin-right:.5em}
+  .comment-list li time{font-size:.78rem;color:var(--ink-3);margin-left:.5em}
+  .reply-toggle{margin-top:.6rem;display:inline-block}
+
+  /* CTA band */
+  .cta{
+    background:linear-gradient(135deg,var(--brand) 0%,#2f6fd0 100%);
+    color:#fff;border-radius:22px;padding:2.6rem 2rem;text-align:center;
+    box-shadow:0 20px 44px rgba(31,59,115,.28);
+  }
+  .cta h2{color:#fff}
+  .cta p{color:rgba(255,255,255,.88);max-width:36em;margin:0 auto 1.4rem}
+  .cta .btn-ghost{background:#fff;color:var(--brand);border-color:#fff}
+  .cta .btn-ghost:hover{background:#eef4fe}
+
+  /* Footer */
+  footer.site{
+    background:#16233d;color:#c7d2e4;padding:2.8rem 0 1.4rem;margin-top:1rem;
+  }
+  footer.site h3{color:#fff;font-size:1rem;letter-spacing:.5px;margin-bottom:.8rem}
+  footer.site a{color:#a9bedd}
+  footer.site a:hover{color:#fff;text-decoration:underline}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+  .foot-grid ul{list-style:none;padding:0;margin:0}
+  .foot-grid li{margin-bottom:.45em;font-size:.9rem}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    font-size:.84rem;color:#93a6c2;
+  }
+
+  /* Back to top + toast */
+  #toTop{
+    position:fixed;right:18px;bottom:22px;z-index:120;
+    width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:1.15rem;
+    box-shadow:0 10px 24px rgba(31,59,115,.36);
+    opacity:0;visibility:hidden;transform:translateY(12px);
+    transition:opacity .25s,transform .25s,visibility .25s;
+  }
+  #toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+  #toTop:hover{background:var(--brand-2)}
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#16233d;color:#fff;padding:.7em 1.3em;border-radius:12px;
+    font-size:.9rem;box-shadow:0 14px 32px rgba(0,0,0,.3);
+    opacity:0;visibility:hidden;transition:all .28s;z-index:200;max-width:88vw;text-align:center;
+  }
+  #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+    .hero-visual{order:-1}
+    .hero-visual img{aspect-ratio:16/9}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    nav.main{
+      position:absolute;top:100%;left:0;right:0;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 18px 30px rgba(24,45,90,.12);
+      display:none;padding:.6rem .8rem 1rem;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.15rem}
+    nav.main a{padding:.75em .8em;border-radius:8px}
+    .nav-cta{text-align:center;margin-top:.3rem}
+    .burger{display:flex}
+    .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .split img{aspect-ratio:16/9}
+    section{padding:2.4rem 0}
+    .hero{padding:2.4rem 0 2rem}
+    .cta{padding:2rem 1.2rem}
+    .foot-grid{grid-template-columns:1fr;gap:1.5rem}
+    .float-chip{left:8px;bottom:10px;font-size:.8rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="久久嗓首页"><span class="dot" aria-hidden="true"></span>久久嗓</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#features">平台特性</a></li>
+        <li><a href="#library">视频专区</a></li>
+        <li><a href="#guide">观看指南</a></li>
+        <li><a href="#data">内容数据</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#community">观众社区</a></li>
+        <li><a class="nav-cta" href="#library">免费观看</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i aria-hidden="true"></i>久久嗓 · 久久婷婷视频在线看免费</span>
+        <h1 id="hero-title">久久嗓久久婷婷视频在线看免费，<em>打开即看的免费视频专区</em></h1>
+        <p class="lead">久久嗓是一个以短视频内容为主的在线观看平台，围绕久久婷婷视频在线看免费这一核心需求，提供清晰的分区导航、流畅的播放体验与稳定的页面访问。无需安装任何客户端，在手机、平板与电脑浏览器中都能直接进入久久嗓视频专区，按主题、时长与热度自由浏览。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入视频专区</a>
+          <a class="btn btn-ghost" href="#guide">查看观看指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3,200+</strong><span>在线视频条目</span></div>
+          <div><strong>18</strong><span>内容主题分区</span></div>
+          <div><strong>7×24</strong><span>免费观看时段</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=80" alt="久久嗓久久婷婷视频在线看免费平台的多屏视频浏览界面示意图" width="900" height="675" loading="eager">
+        <div class="float-chip">今日更新 <strong>126</strong> 条</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Platform Features</span>
+        <h2 id="features-title">久久嗓视频在线看免费的四个关键体验</h2>
+        <p>久久嗓把久久婷婷视频在线看免费这件事做减法：减少等待、减少跳转、减少干扰，让内容本身回到页面中心。以下是平台在内容组织与播放流程上的核心设计。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="ico" aria-hidden="true">免</div>
+          <h3>免费直达入口</h3>
+          <p>久久嗓的视频专区不设付费墙，久久婷婷视频在线看免费入口在首页与导航中均可一键抵达，减少层级带来的等待。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">快</div>
+          <h3>快速播放加载</h3>
+          <p>页面采用轻量结构与延迟加载策略，久久嗓视频列表首屏优先呈现，滚动到位置后再加载封面与详情，保证打开速度。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">清</div>
+          <h3>清晰分区导航</h3>
+          <p>按主题、时长与热度三重维度划分内容，久久婷婷视频可按兴趣快速筛选，不必在杂乱列表中反复翻找。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">稳</div>
+          <h3>多端稳定适配</h3>
+          <p>响应式布局让久久嗓在手机竖屏、平板与桌面端保持一致的阅读节奏，播放区域比例自适应，不出现横向溢出。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library" aria-labelledby="library-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Video Library</span>
+        <h2 id="library-title">久久嗓视频专区：久久婷婷视频在线看免费内容一览</h2>
+        <p>下列内容为久久嗓视频专区中的主题条目示例，覆盖日常记录、生活技巧、轻知识分享与城市见闻。你可以通过搜索框或标签筛选快速定位想看的类型，点击收藏或点赞即可看到状态变化。</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <input type="search" id="videoSearch" placeholder="搜索视频标题或主题，如：生活、城市、技巧" aria-label="搜索久久嗓视频内容">
+        <button class="tag active" data-tag="all" type="button">全部</button>
+        <button class="tag" data-tag="生活" type="button">生活记录</button>
+        <button class="tag" data-tag="技巧" type="button">实用技巧</button>
+        <button class="tag" data-tag="城市" type="button">城市见闻</button>
+        <button class="tag" data-tag="知识" type="button">轻知识</button>
+      </div>
+
+      <div class="grid grid-3" id="videoGrid">
+        <article class="vcard" data-tag="生活">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=720&q=80" alt="久久嗓生活记录类视频：清晨书桌与日常整理场景" width="720" height="450" loading="lazy">
+            <span class="dur">06:24</span>
+          </div>
+          <div class="body">
+            <h3>晨间整理：把一天的开场做轻</h3>
+            <p>从桌面收纳到一日清单，久久嗓这条生活记录用平实镜头展示高效开端的细节，适合通勤前碎片时间观看。</p>
+            <div class="vmeta"><span>生活记录</span><span>1.8万次播放</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button">♡ 点赞 <b class="num">328</b></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-tag="技巧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=720&q=80" alt="久久嗓实用技巧视频：笔记本与效率工具演示" width="720" height="450" loading="lazy">
+            <span class="dur">09:12</span>
+          </div>
+          <div class="body">
+            <h3>三个笔记方法，让信息真正留下来</h3>
+            <p>久久嗓视频专区中的实用技巧条目，讲解卡片笔记、双栏记录与回顾机制，用实例演示如何减少无效摘抄。</p>
+            <div class="vmeta"><span>实用技巧</span><span>2.4万次播放</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button">♡ 点赞 <b class="num">512</b></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-tag="城市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=720&q=80" alt="久久婷婷视频城市见闻类内容：傍晚街景与行人" width="720" height="450" loading="lazy">
+            <span class="dur">04:47</span>
+          </div>
+          <div class="body">
+            <h3>傍晚六点的街道观察笔记</h3>
+            <p>久久婷婷视频在线看免费条目之一，以步行视角记录城市黄昏的光线变化，适合喜欢慢节奏画面的观众。</p>
+            <div class="vmeta"><span>城市见闻</span><span>1.2万次播放</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button">♡ 点赞 <b class="num">206</b></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-tag="知识">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=720&q=80" alt="久久嗓轻知识视频：课堂与阅读场景示意图" width="720" height="450" loading="lazy">
+            <span class="dur">11:05</span>
+          </div>
+          <div class="body">
+            <h3>轻知识：为什么习惯比意志更可靠</h3>
+            <p>用日常例子拆解行为回路，久久嗓这条轻知识视频把抽象概念落到可执行的小动作上，节奏紧凑。</p>
+            <div class="vmeta"><span>轻知识</span><span>3.1万次播放</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button">♡ 点赞 <b class="num">684</b></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-tag="生活">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=720&q=80" alt="久久婷婷视频生活记录：多人协作与交流场景" width="720" height="450" loading="lazy">
+            <span class="dur">07:38</span>
+          </div>
+          <div class="body">
+            <h3>一次小型分享会的前后记录</h3>
+            <p>从准备物料到现场交流，久久婷婷视频用完整记录呈现一次线下分享的流程与细节，真实可参考。</p>
+            <div class="vmeta"><span>生活记录</span><span>9,600次播放</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button">♡ 点赞 <b class="num">147</b></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-tag="技巧">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=720&q=80" alt="久久嗓实用技巧视频：键盘与屏幕操作演示" width="720" height="450" loading="lazy">
+            <span class="dur">05:53</span>
+          </div>
+          <div class="body">
+            <h3>浏览器收藏夹的分层整理法</h3>
+            <p>久久嗓视频专区里最实用的一条整理技巧，把收藏夹按使用频率分层，减少每次检索的时间成本。</p>
+            <div class="vmeta"><span>实用技巧</span><span>1.5万次播放</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button">♡ 点赞 <b class="num">263</b></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="no-result" id="noResult">没有找到匹配的视频，试试更短的关键词或切换标签。</div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Watch Guide</span>
+        <h2 id="guide-title">久久嗓在线观看指南：怎么看更顺畅</h2>
+        <p>为了让久久婷婷视频在线看免费的体验更稳定，我们整理了从进入页面到播放完成的关键步骤与建议，适用于常见浏览器与移动设备。</p>
+      </div>
+      <div class="split">
+        <div>
+          <ul class="checklist">
+            <li><strong>入口选择：</strong>首页导航中的“免费观看”按钮会直接定位到久久嗓视频专区，省去逐层查找。</li>
+            <li><strong>筛选定位：</strong>先用标签缩小主题范围，再用搜索框输入关键词，列表会即时过滤并给出空状态提示。</li>
+            <li><strong>播放准备：</strong>建议保持网络稳定，移动端开启全屏横屏观看，画面比例会自动适配屏幕宽度。</li>
+            <li><strong>状态记录：</strong>点赞与收藏均为前端即时反馈，按钮颜色与文字会同步变化，方便你记住已关注的内容。</li>
+            <li><strong>阅读节奏：</strong>每屏内容保持图文交替，长列表下方提供回到顶部按钮，减少长距离滚动。</li>
+          </ul>
+          <a class="btn btn-primary" href="#library">返回视频专区筛选</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=80" alt="久久嗓在线观看指南示意图：观众在电脑前观看久久婷婷视频" width="900" height="720" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section id="data" aria-labelledby="data-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Content Overview</span>
+        <h2 id="data-title">久久嗓视频内容结构说明</h2>
+        <p>下表汇总了久久嗓视频专区的主要分区、典型时长与适合的观看场景，帮助你判断在什么时间打开久久婷婷视频在线看免费更合适。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="skip">久久嗓视频专区内容分区表</caption>
+          <thead>
+            <tr><th scope="col">分区名称</th><th scope="col">典型时长</th><th scope="col">内容侧重</th><th scope="col">推荐场景</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>生活记录</td><td>4～8 分钟</td><td>日常整理、习惯养成、居家片段</td><td>通勤、午休间隙</td></tr>
+            <tr><td>实用技巧</td><td>5～12 分钟</td><td>工具使用、笔记方法、效率流程</td><td>工作前准备、周末学习</td></tr>
+            <tr><td>城市见闻</td><td>3～6 分钟</td><td>街区观察、光线记录、慢节奏画面</td><td>晚间放松、睡前轻看</td></tr>
+            <tr><td>轻知识</td><td>8～15 分钟</td><td>概念拆解、案例讲解、经验复盘</td><td>整块时间、系统学习</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-3" style="margin-top:1.4rem">
+        <article class="card">
+          <h3>更新节奏</h3>
+          <p>久久嗓视频专区按日更新，工作日下午与晚间为集中更新时段，久久婷婷视频在线看免费入口保持全天可访问。</p>
+        </article>
+        <article class="card">
+          <h3>内容标准</h3>
+          <p>每条视频在上架前核对标题与内容一致性，封面与实际画面匹配，避免打开后与预期不符。</p>
+        </article>
+        <article class="card">
+          <h3>阅读友好</h3>
+          <p>文字说明与视频内容相互补充，久久嗓在列表页提供简介摘要，便于在播放前快速判断是否值得看。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">久久嗓久久婷婷视频在线看免费常见问题</h2>
+        <p>以下是观众在搜索与观看过程中最常提出的问题，展开即可查看说明。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>久久嗓久久婷婷视频在线看免费需要注册吗？</summary>
+          <div class="ans">浏览与观看入口无需注册即可进入，页面仅保留必要的前端交互状态，如点赞与收藏，状态在本次访问中即时可见。</div>
+        </details>
+        <details class="faq-item">
+          <summary>为什么列表里的视频数量和搜索结果不一致？</summary>
+          <div class="ans">搜索结果会根据输入关键词与当前选中的标签同时过滤，两者叠加后结果会变少。清空搜索框或切回“全部”标签即可恢复完整列表。</div>
+        </details>
+        <details class="faq-item">
+          <summary>久久嗓视频在线看免费支持手机横屏观看吗？</summary>
+          <div class="ans">支持。播放区域使用自适应比例，横屏时画面会自动铺满可用宽度，竖屏时保持纵向阅读节奏，不会出现横向滚动条。</div>
+        </details>
+        <details class="faq-item">
+          <summary>点赞和收藏的数字会保存吗？</summary>
+          <div class="ans">点赞数量会在点击后即时加一并改变按钮样式，再次点击可取消。收藏状态同样支持切换，适合在浏览过程中标记感兴趣的内容。</div>
+        </details>
+        <details class="faq-item">
+          <summary>久久婷婷视频的内容会定期更新吗？</summary>
+          <div class="ans">久久嗓视频专区按日补充条目，主题分区保持稳定，新增内容会优先出现在对应标签下，便于老观众快速找到变化。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" aria-labelledby="community-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Community</span>
+        <h2 id="community-title">观众社区：关于久久嗓视频的讨论</h2>
+        <p>来自观众的观看感受与使用反馈，帮助你判断哪些久久婷婷视频在线看免费内容更适合自己。展开评论或复制分享链接即可参与。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="comment-box">
+          <h3>近期评论</h3>
+          <ul class="comment-list">
+            <li><strong>林间风</strong><time>12 月 2 日</time>生活记录分区节奏舒服，单条时长刚好，通勤路上能看完一条。</li>
+            <li><strong>浅海</strong><time>12 月 1 日</time>实用技巧里的笔记方法讲得具体，看完直接照着调整了自己的记录方式。</li>
+            <li><strong>晚灯</strong><time>11 月 30 日</time>城市见闻的画面很安静，适合晚上放松时打开久久嗓看一会儿。</li>
+          </ul>
+          <button class="act reply-toggle" id="moreComments" type="button">展开更多评论</button>
+        </div>
+        <div class="comment-box">
+          <h3>分享与反馈</h3>
+          <p>把久久嗓久久婷婷视频在线看免费页面分享给朋友，或复制当前地址保存到自己的收藏夹。</p>
+          <div class="card-actions" style="margin-top:.6rem">
+            <button class="act" id="copyLink" type="button">复制链接</button>
+            <button class="act" id="shareBtn" type="button">分享提示</button>
+            <button class="act" id="reportBtn" type="button">内容反馈</button>
+          </div>
+          <p style="margin-top:1rem;font-size:.9rem;color:var(--ink-3)">反馈会记录为一次前端提示，便于你确认操作已生效。</p>
+        </div>
+      </div>
+
+      <div class="cta" style="margin-top:2.2rem">
+        <h2>现在打开久久嗓视频专区</h2>
+        <p>无需下载客户端，久久婷婷视频在线看免费入口随时可用。挑选一个主题，从一个标签开始，找到你想看的那一条。</p>
+        <a class="btn btn-ghost" href="#library">立即进入视频专区</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>久久嗓</h3>
+        <p style="color:#a9bedd;font-size:.9rem">久久嗓久久婷婷视频在线看免费内容导航页，围绕视频分区的浏览、筛选与观看体验提供说明，帮助观众快速找到合适的视频条目。</p>
+      </div>
+      <div>
+        <h3>页内导航</h3>
+        <ul>
+          <li><a href="#features">平台特性</a></li>
+          <li><a href="#library">视频专区</a></li>
+          <li><a href="#guide">观看指南</a></li>
+          <li><a href="#data">内容数据</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门主题</h3>
+        <ul>
+          <li><a href="#library">生活记录</a></li>
+          <li><a href="#library">实用技巧</a></li>
+          <li><a href="#library">城市见闻</a></li>
+          <li><a href="#library">轻知识</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#guide">观看步骤</a></li>
+          <li><a href="#community">观众社区</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 久久嗓视频在线平台 · 久久婷婷视频在线看免费导航</span>
+      <span>页面信息为内容展示与使用说明</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"久久嗓",
+  "alternateName":"久久嗓久久婷婷视频在线看免费",
+  "url":"https://www.jiujiusang.example/",
+  "description":"久久嗓久久婷婷视频在线看免费内容导航与观看指南，提供视频分区筛选、播放说明与观众社区讨论。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"久久嗓视频在线平台",
+    "slogan":"打开即看的免费视频专区"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.jiujiusang.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav */
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','打开导航菜单');
+    }
+  });
+
+  /* Search + tag filter */
+  var searchInput = document.getElementById('videoSearch');
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.filter-bar .tag'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#videoGrid .vcard'));
+  var noResult = document.getElementById('noResult');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var text = card.textContent.toLowerCase();
+      var tagOk = (activeTag === 'all') || (tag === activeTag);
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.classList.toggle('show', visible === 0 && cards.length > 0);
+  }
+
+  tags.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tags.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ searchInput.value = ''; applyFilter(); }
+    });
+  }
+
+  /* Like / Favorite */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      if(liked){
+        n += 1;
+        btn.innerHTML = '♥ 已赞 <b class="num">' + n + '</b>';
+        toast('已点赞，感谢你的反馈');
+      }else{
+        n = Math.max(0, n - 1);
+        btn.innerHTML = '♡ 点赞 <b class="num">' + n + '</b>';
+        toast('已取消点赞');
+      }
+    });
+  });
+
+  document.querySelectorAll('.act.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      if(on){
+        btn.textContent = '★ 已收藏';
+        toast('已收藏到本次浏览列表');
+      }else{
+        btn.textContent = '☆ 收藏';
+        toast('已取消收藏');
+      }
+    });
+  });
+
+  /* More comments */
+  var moreBtn = document.getElementById('moreComments');
+  if(moreBtn){
+    var extra = [
+      ['折光','12 月 2 日','搜索框过滤很直接，输入“技巧”就能只看相关条目，省时间。'],
+      ['青柚','11 月 29 日','喜欢这种图文和视频交替的排版，阅读起来不累。'],
+      ['南岸','11 月 28 日','收藏按钮点了有变化，能明确知道哪些已经标记过。']
+    ];
+    var expanded = false;
+    moreBtn.addEventListener('click', function(){
+      var list = document.querySelector('.comment-list');
+      if(!expanded){
+        extra.forEach(function(item){
+          var li = document.createElement('li');
+          li.innerHTML = '<strong>' + item[0] + '</strong><time>' + item[1] + '</time>' + item[2];
+          list.appendChild(li);
+        });
+        moreBtn.textContent = '收起更多评论';
+        expanded = true;
+        toast('已展开 3 条评论');
+      }else{
+        var items = list.querySelectorAll('li');
+        for(var i = items.length - 1; i >= 3; i--){ list.removeChild(items[i]); }
+        moreBtn.textContent = '展开更多评论';
+        expanded = false;
+        toast('已收起评论');
+      }
+    });
+  }
+
+  /* Copy link */
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){
+        copyBtn.textContent = '已复制';
+        copyBtn.classList.add('on');
+        toast('页面链接已复制到剪贴板');
+        setTimeout(function(){ copyBtn.textContent = '复制链接'; }, 2000);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){
+          legacyCopy(url); done();
+        });
+      }else{
+        legacyCopy(url); done();
+      }
+    });
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* Share */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      if(navigator.share){
+        navigator.share({
+          title: document.title,
+          text: '久久嗓久久婷婷视频在线看免费视频专区',
+          url: window.location.href
+        }).catch(function(){});
+      }else{
+        toast('可复制当前地址后分享给朋友');
+      }
+    });
+  }
+
+  /* Report feedback */
+  var reportBtn = document.getElementById('reportBtn');
+  if(reportBtn){
+    reportBtn.addEventListener('click', function(){
+      var yes = window.confirm('确认提交内容反馈？我们会记录本次操作。');
+      if(yes){
+        reportBtn.textContent = '已反馈';
+        reportBtn.classList.add('on');
+        toast('反馈已记录，感谢你的帮助');
+        setTimeout(function(){ reportBtn.textContent = '内容反馈'; }, 2400);
+      }
+    });
+  }
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Init */
+  applyFilter();
+})();
+</script>
+</body>
+</html>
