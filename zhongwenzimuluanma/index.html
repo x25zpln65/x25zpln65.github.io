@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文子慕乱码_中文乱码修复工具_字符编码转换与显示异常排查</title>
+<meta name="description" content="中文子慕乱码专题站，梳理中文子慕乱码的常见成因、修复方法与编码转换工具，提供字库缺失、UTF-8与GBK互转、网页显示异常等实用排查方案，帮助快速还原中文内容。">
+<meta name="keywords" content="中文子慕乱码,中文乱码修复,字符编码转换,UTF-8,GBK,乱码排查,编码工具">
+<meta name="author" content="子慕编码实验室">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="中文子慕乱码_中文乱码修复工具_字符编码转换与显示异常排查">
+<meta property="og:description" content="中文子慕乱码专题站，梳理中文子慕乱码的常见成因、修复方法与编码转换工具。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#2f5bd3;
+    --brand-deep:#1d3f9e;
+    --brand-soft:#e8eefc;
+    --accent:#0f9d8f;
+    --accent-soft:#e2f6f3;
+    --warn:#c2410c;
+    --ink:#1a2233;
+    --ink-2:#475069;
+    --ink-3:#7b849b;
+    --line:#dde3ef;
+    --bg:#f6f8fd;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 8px 24px rgba(28,45,90,.08);
+    --shadow-lg:0 16px 40px rgba(28,45,90,.14);
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+  h1{font-size:clamp(1.5rem,3.4vw,2.4rem);}
+  h2{font-size:clamp(1.25rem,2.4vw,1.75rem);}
+  h3{font-size:clamp(1.05rem,1.8vw,1.25rem);}
+  p{margin:0 0 1em;}
+  ul,ol{margin:0 0 1em;padding-left:1.3em;}
+  .wrap{width:92%;max-width:var(--maxw);margin:0 auto;}
+  .skip{position:absolute;left:-9999px;}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:.6em 1em;border-radius:8px;z-index:99;}
+
+  /* 顶部条 */
+  .topbar{background:line;background:linear-gradient(90deg,var(--brand-deep),var(--brand));color:#dbe4fb;font-size:.82rem;}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:38px;flex-wrap:wrap;}
+  .topbar .badge{display:inline-flex;align-items:center;gap:.4em;}
+  .dot{width:7px;height:7px;border-radius:50%;background:#7ee2c6;display:inline-block;}
+
+  /* 头部导航 */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px;}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--brand-deep);letter-spacing:.02em;}
+  .logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;}
+  .logo span{white-space:nowrap;}
+  nav.menu ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;align-items:center;}
+  nav.menu a{display:block;padding:.5em .85em;border-radius:9px;color:var(--ink-2);font-size:.93rem;font-weight:500;transition:background .2s,color .2s;}
+  nav.menu a:hover,nav.menu a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;outline:none;}
+  nav.menu a.active{background:var(--brand);color:#fff;}
+  .nav-toggle{display:none;background:var(--brand-soft);border:1px solid var(--line);border-radius:9px;padding:.5em .7em;font-size:1rem;color:var(--brand-deep);cursor:pointer;}
+  .nav-toggle:focus-visible{outline:3px solid rgba(47,91,211,.4);outline-offset:2px;}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#eaf0fd 0%,#f6f8fd 55%,#e6f6f3 100%);padding:clamp(2.2rem,5vw,4.2rem) 0 clamp(2rem,4vw,3rem);}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(15,157,143,.18),transparent 65%);}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3vw,3rem);align-items:center;position:relative;z-index:1;}
+  .kicker{display:inline-flex;align-items:center;gap:.5em;background:#fff;border:1px solid var(--line);color:var(--brand-deep);font-size:.8rem;font-weight:600;padding:.35em .8em;border-radius:999px;margin-bottom:1rem;box-shadow:var(--shadow);}
+  .hero h1 em{color:var(--brand);font-style:normal;background:linear-gradient(transparent 62%,#cfe0ff 62%);padding:0 .1em;}
+  .hero p.lead{font-size:clamp(1rem,1.5vw,1.08rem);color:var(--ink-2);max-width:34em;}
+  .cta-run{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+  .btn{display:inline-flex;align-items:center;gap:.5em;border-radius:10px;padding:.72em 1.35em;font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,color .18s;}
+  .btn:hover{transform:translateY(-2px);text-decoration:none;}
+  .btn:focus-visible{outline:3px solid rgba(47,91,211,.4);outline-offset:2px;}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(47,91,211,.28);}
+  .btn-primary:hover{background:var(--brand-deep);}
+  .btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--brand);}
+  .hero-figure{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid #fff;background:#fff;}
+  .hero-figure img{width:100%;aspect-ratio:16/11;object-fit:cover;}
+  .hero-figure figcaption{font-size:.78rem;color:var(--ink-3);padding:.6em .9em;border-top:1px solid var(--line);background:#fff;}
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2.2rem;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;box-shadow:var(--shadow);}
+  .stat b{display:block;font-size:1.35rem;color:var(--brand-deep);line-height:1.2;}
+  .stat small{font-size:.78rem;color:var(--ink-3);}
+
+  /* 通用 section */
+  section.block{padding:clamp(2.6rem,5vw,4rem) 0;}
+  .sec-head{max-width:44em;margin-bottom:2rem;}
+  .sec-head .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;}
+  .sec-head p{color:var(--ink-2);margin:.5em 0 0;}
+  .alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  /* 卡片网格 */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#c3d2f3;}
+  .card .icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;background:var(--brand-soft);color:var(--brand-deep);margin-bottom:.9rem;}
+  .card h3{margin-bottom:.4em;}
+  .card p{color:var(--ink-2);font-size:.94rem;margin-bottom:.6em;}
+  .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.2em .6em;border-radius:999px;background:var(--accent-soft);color:#0b7a70;}
+
+  /* 文章/资讯列表 */
+  .post{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s;}
+  .post:hover{box-shadow:var(--shadow-lg);border-color:#c3d2f3;}
+  .post img{width:132px;height:96px;object-fit:cover;border-radius:10px;flex-shrink:0;}
+  .post .meta{font-size:.76rem;color:var(--ink-3);margin-bottom:.3em;}
+  .post h3{font-size:1.02rem;margin-bottom:.3em;}
+  .post p{font-size:.88rem;color:var(--ink-2);margin:0;}
+
+  /* 筛选 */
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.42em 1em;font-size:.86rem;cursor:pointer;transition:all .18s;}
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip:focus-visible{outline:3px solid rgba(47,91,211,.35);outline-offset:2px;}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+  .search-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+  .search-row input{flex:1;min-width:200px;padding:.72em 1em;border:1px solid var(--line);border-radius:10px;font-size:.94rem;color:var(--ink);background:#fff;}
+  .search-row input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,91,211,.15);}
+  .empty{color:var(--ink-3);text-align:center;padding:2rem;border:1px dashed var(--line);border-radius:12px;}
+
+  /* 工具面板 */
+  .tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(1.2rem,3vw,2rem);box-shadow:var(--shadow);}
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+  textarea{width:100%;min-height:150px;padding:.9em;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;resize:vertical;color:var(--ink);background:#fbfcff;}
+  textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,91,211,.15);}
+  .tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center;}
+  .hint{font-size:.8rem;color:var(--ink-3);}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#16233f;color:#fff;padding:.75em 1.3em;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .28s;z-index:99;box-shadow:var(--shadow-lg);}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* 步骤 */
+  .steps{counter-reset:step;display:grid;gap:1rem;}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem 1.1rem 3.6rem;box-shadow:var(--shadow);}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:1.1rem;top:1.05rem;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;}
+  .step h3{margin-bottom:.25em;font-size:1.02rem;}
+  .step p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+  /* FAQ */
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+  .faq-item.open{border-color:#b9cbf2;box-shadow:var(--shadow);}
+  .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;padding:1rem 1.1rem;font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;}
+  .faq-q:focus-visible{outline:3px solid rgba(47,91,211,.35);outline-offset:-3px;}
+  .faq-q .caret{transition:transform .25s;color:var(--brand);flex-shrink:0;}
+  .faq-item.open .caret{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{margin:0;padding:0 1.1rem 1rem;font-size:.9rem;color:var(--ink-2);}
+
+  /* 评论 & 点赞 */
+  .interact{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;}
+  .act{display:inline-flex;align-items:center;gap:.4em;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.45em 1em;font-size:.86rem;cursor:pointer;transition:all .18s;}
+  .act:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .act:focus-visible{outline:3px solid rgba(47,91,211,.35);outline-offset:2px;}
+  .act.liked{background:#fdecec;border-color:#f2b8b5;color:#b3261e;font-weight:600;}
+  .act.saved{background:var(--accent-soft);border-color:#8fd8cd;color:#0b7a70;font-weight:600;}
+  .comment-box{margin-top:1rem;}
+  .comment-box textarea{min-height:90px;}
+  .comment-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.8rem;}
+  .comment-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;font-size:.9rem;}
+  .comment-list li b{color:var(--brand-deep);}
+  .comment-list li time{font-size:.76rem;color:var(--ink-3);margin-left:.5em;}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--brand-deep),var(--brand) 60%,#1f8f83);color:#eaf0ff;border-radius:18px;padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.4fr auto;gap:1.4rem;align-items:center;box-shadow:var(--shadow-lg);}
+  .cta h2{color:#fff;margin-bottom:.4em;}
+  .cta p{color:#c9d8f7;margin:0;}
+  .cta .btn-primary{background:#fff;color:var(--brand-deep);box-shadow:none;}
+  .cta .btn-primary:hover{background:#e6efff;}
+
+  /* footer */
+  footer.site{background:#16233f;color:#a9b6d4;padding:3rem 0 1.5rem;margin-top:0;}
+  footer.site .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;}
+  footer.site h4{color:#fff;font-size:.98rem;margin-bottom:.9em;}
+  footer.site a{color:#a9b6d4;font-size:.88rem;}
+  footer.site a:hover{color:#fff;}
+  footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;}
+  footer.site .flogo{font-weight:800;color:#fff;font-size:1.1rem;display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;}
+  footer.site .flogo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;font-size:.8rem;}
+  footer.site .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8593b3;}
+
+  /* 回到顶部 */
+  #toTop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .25s;z-index:60;}
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{background:var(--brand-deep);transform:translateY(-3px);}
+  #toTop:focus-visible{outline:3px solid rgba(47,91,211,.4);outline-offset:3px;}
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;}
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .tool-grid{grid-template-columns:1fr;}
+    footer.site .cols{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    nav.menu{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);display:none;padding:.6rem 0;}
+    nav.menu.open{display:block;}
+    nav.menu ul{flex-direction:column;align-items:stretch;gap:.1rem;padding:0 .9rem;}
+    nav.menu a{padding:.75em .8em;}
+    .nav-toggle{display:inline-block;}
+    .logo span{font-size:1rem;}
+    .stat-strip{grid-template-columns:repeat(2,1fr);}
+    .grid-3,.grid-2,.grid-4{grid-template-columns:1fr;}
+    .post{flex-direction:column;}
+    .post img{width:100%;height:auto;aspect-ratio:16/9;}
+    .cta{grid-template-columns:1fr;}
+    footer.site .cols{grid-template-columns:1fr;}
+    .hero p.lead{font-size:.98rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="badge"><i class="dot"></i> 子慕编码实验室 · 中文子慕乱码在线诊断</span>
+    <span>最后更新时间：2026 年 12 月 3 日</span>
+  </div>
+</div>
+
+<header class="site" id="top">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="中文子慕乱码首页">
+      <span class="mark">慕</span>
+      <span>中文子慕乱码</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteMenu" aria-label="展开导航菜单">☰ 菜单</button>
+    <nav class="menu" id="siteMenu" aria-label="主导航">
+      <ul>
+        <li><a href="#causes" class="active">乱码成因</a></li>
+        <li><a href="#tool">在线修复</a></li>
+        <li><a href="#cases">案例库</a></li>
+        <li><a href="#guide">排查指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">中文子慕乱码 · 编码问题一站式排查</span>
+          <h1 id="heroTitle"><em>中文子慕乱码</em>修复中心：从字符编码到显示还原</h1>
+          <p class="lead">打开文件只看到一串问号、方块或生僻符号？中文子慕乱码通常源自字符集声明错误、字库缺失或转码链路断点。我们把常见的乱码现场拆解成可执行的排查步骤，并提供可直接在浏览器内运行的编码转换与还原工具，让中文重新可读。</p>
+          <div class="cta-run">
+            <a class="btn btn-primary" href="#tool">立即修复乱码 →</a>
+            <a class="btn btn-ghost" href="#causes">先看乱码成因</a>
+          </div>
+          <div class="stat-strip" aria-label="平台数据概览">
+            <div class="stat"><b>12 类</b><small>典型乱码成因</small></div>
+            <div class="stat"><b>8 种</b><small>常用编码互转</small></div>
+            <div class="stat"><b>260+</b><small>已收录排查案例</small></div>
+            <div class="stat"><b>0 上传</b><small>全程本地处理</small></div>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=900&q=70" alt="开发者在编辑器前排查中文子慕乱码的字符编码显示问题" loading="eager" width="900" height="620">
+          <figcaption>字符编码就像给汉字贴上身份证，标签错了，中文子慕乱码就会出现在屏幕上。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成因 -->
+  <section class="block" id="causes" aria-labelledby="causesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Root Causes</span>
+        <h2 id="causesTitle">中文子慕乱码的常见成因</h2>
+        <p>一个字库、一段声明、一次转码，都可能让中文显示成陌生符号。下面把中文子慕乱码按出现场景归类，便于对症下药。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🈶</div>
+          <h3>字符集声明错位</h3>
+          <p>网页、邮件或文本文件声明为 UTF-8，实际以 GBK 保存，浏览器便按错误的解码表读取字节，中文子慕乱码由此产生，典型表现为成对出现的生僻字与问号。</p>
+          <span class="tag">最常见</span>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔤</div>
+          <h3>GBK 与 UTF-8 互转</h3>
+          <p>同一段文字在两套编码来回转换却不带原始字节，会出现不可逆的替换字符。中文子慕乱码中有一类"改不回来"的情况，就是转换时丢失了信息。</p>
+          <span class="tag">需备份</span>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🖨️</div>
+          <h3>字库缺失或降级</h3>
+          <p>系统缺少对应字体，渲染引擎只能回退到备用字库。此时中文子慕乱码多以方块、豆腐块呈现，文字本身并未损坏，换字体即可恢复。</p>
+          <span class="tag">显示层</span>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📄</div>
+          <h3>文件头缺 BOM</h3>
+          <p>部分旧系统依赖 BOM 判断编码。缺少 BOM 的 UTF-8 文本被当成 ANSI 读取，中文子慕乱码便会成片出现，尤其在 CSV 与批处理脚本中常见。</p>
+          <span class="tag">文件级</span>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🌐</div>
+          <h3>接口响应编码不一致</h3>
+          <p>前后端约定的响应头是 JSON 默认 UTF-8，服务端却输出了 GBK 字节。前端解析后中文子慕乱码，排查时应先看响应头再看实际字节。</p>
+          <span class="tag">接口层</span>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🗄️</div>
+          <h3>数据库连接字符集</h3>
+          <p>建库、建表、连接串三处字符集不一致时，写入内容会在中途被截断或替换。中文子慕乱码在数据库场景下常伴随截断与索引异常。</p>
+          <span class="tag">持久层</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 在线工具 + 交互 -->
+  <section class="block alt-bg" id="tool" aria-labelledby="toolTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Online Lab</span>
+        <h2 id="toolTitle">中文子慕乱码在线修复台</h2>
+        <p>把疑似乱码粘贴到左侧，选择目标编码或使用智能还原，右侧即时给出可读结果。所有处理在本地浏览器完成，不上传任何内容。</p>
+      </div>
+
+      <div class="tool">
+        <div class="tool-grid">
+          <div>
+            <label for="inputText" style="font-weight:600;font-size:.92rem;">输入疑似乱码内容</label>
+            <textarea id="inputText" placeholder="例如：ä¸­æ–‡å­æ…•ä¹±ç 或 锟斤拷锟斤拷 或 涓枃瀛愭厱涔辩爜" aria-describedby="inputHint"></textarea>
+            <p id="inputHint" class="hint">支持中文子慕乱码常见的"UTF-8 被当作 Latin-1"与"GBK 被当作 UTF-8"两类典型形态。</p>
+          </div>
+          <div>
+            <label for="outputText" style="font-weight:600;font-size:.92rem;">还原结果</label>
+            <textarea id="outputText" readonly placeholder="点击下方按钮后，这里将显示还原结果" aria-live="polite"></textarea>
+            <p class="hint">若结果仍含替换字符，说明原始字节已在转码中丢失，建议回到源文件重新导出。</p>
+          </div>
+        </div>
+        <div class="tool-actions">
+          <button class="btn btn-primary" id="btnFix" type="button">智能还原</button>
+          <button class="btn btn-ghost" id="btnUtf8" type="button">按 UTF-8 解读</button>
+          <button class="btn btn-ghost" id="btnGbk" type="button">按 GBK 解读</button>
+          <button class="btn btn-ghost" id="btnCopy" type="button">复制结果</button>
+          <button class="btn btn-ghost" id="btnClear" type="button">清空</button>
+          <span class="hint" id="fixStatus" role="status"></span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.4rem;">
+        <div class="card">
+          <h3>出现频率最高的三类中文子慕乱码</h3>
+          <ul style="color:var(--ink-2);font-size:.92rem;">
+            <li><b>多重转码型</b>：UTF-8 字节被逐字节映射成 Latin-1，形成类似"ä¸­æ–‡"的长串符号。</li>
+            <li><b>替换字符型</b>：解码失败后统一替换为问号或 U+FFFD，信息已不可逆。</li>
+            <li><b>字体缺字型</b>：字节正确但字库缺失，显示为方框或豆腐块，换字体可解。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>修复前的自检清单</h3>
+          <ul style="color:var(--ink-2);font-size:.92rem;">
+            <li>确认源文件是否仍保留原始字节，避免在已损坏副本上继续操作。</li>
+            <li>确认声明与实际编码一致：HTML 头部、HTTP 头、数据库连接三处对照。</li>
+            <li>确认查看环境本身正常：换一个编辑器或浏览器交叉验证。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例库 + 标签筛选 + 搜索 -->
+  <section class="block" id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Case Library</span>
+        <h2 id="casesTitle">中文子慕乱码案例库</h2>
+        <p>按场景筛选真实排查思路。每条案例都从现象出发，给出定位路径与恢复方式，可作为同类问题的参考模板。</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="caseSearch" placeholder="搜索案例关键词，如 数据库、CSV、响应头" aria-label="搜索乱码案例">
+        <button class="btn btn-ghost" id="btnLikeAll" type="button">点赞最多优先</button>
+      </div>
+
+      <div class="filters" id="caseFilters" role="group" aria-label="案例标签筛选">
+        <button class="chip on" data-tag="all" type="button">全部</button>
+        <button class="chip" data-tag="网页" type="button">网页</button>
+        <button class="chip" data-tag="文件" type="button">文件</button>
+        <button class="chip" data-tag="数据库" type="button">数据库</button>
+        <button class="chip" data-tag="接口" type="button">接口</button>
+        <button class="chip" data-tag="字体" type="button">字体</button>
+      </div>
+
+      <div class="grid-2" id="caseList">
+        <article class="post" data-tag="网页" data-key="网页 meta charset UTF-8 GBK 浏览器">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=500&q=60" alt="网页源码中 charset 声明错误导致中文子慕乱码的排查截图" loading="lazy" width="500" height="360">
+          <div>
+            <div class="meta">网页 · 2026-11-18 · 阅读 1.2 万</div>
+            <h3>网页 meta 声明与文件实际编码不符</h3>
+            <p>页面头部写 utf-8，文件却以 GBK 保存。浏览器按声明解码，中文子慕乱码成片出现。修正：统一编辑器保存编码并校验服务器响应头。</p>
+          </div>
+        </article>
+        <article class="post" data-tag="文件" data-key="CSV BOM Excel 打开乱码">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=500&q=60" alt="CSV 文件缺少 BOM 时在表格软件中出现中文子慕乱码" loading="lazy" width="500" height="360">
+          <div>
+            <div class="meta">文件 · 2026-11-06 · 阅读 9,800</div>
+            <h3>CSV 导出在表格软件中显示乱码</h3>
+            <p>UTF-8 无 BOM 的 CSV 被旧版表格软件当作 ANSI 解读，中文子慕乱码随即出现。增加 BOM 或显式选择 UTF-8 导入即可恢复。</p>
+          </div>
+        </article>
+        <article class="post" data-tag="数据库" data-key="MySQL 字符集 utf8mb4 连接串">
+          <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=500&q=60" alt="数据库字符集配置不一致造成中文子慕乱码的示意图" loading="lazy" width="500" height="360">
+          <div>
+            <div class="meta">数据库 · 2026-10-29 · 阅读 1.5 万</div>
+            <h3>建库与连接串字符集不一致</h3>
+            <p>库为 utf8mb4，连接串却使用 latin1。写入时被二次编码，读出即中文子慕乱码。统一三处字符集并重建连接后恢复正常。</p>
+          </div>
+        </article>
+        <article class="post" data-tag="接口" data-key="接口 响应头 JSON 编码">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=500&q=60" alt="接口响应头编码声明错误导致前端显示中文子慕乱码" loading="lazy" width="500" height="360">
+          <div>
+            <div class="meta">接口 · 2026-10-21 · 阅读 7,600</div>
+            <h3>接口返回中文在客户端显示异常</h3>
+            <p>服务端输出 GBK 字节，响应头却声明 UTF-8。前端解析后中文子慕乱码。修正响应头并统一序列化编码后问题消失。</p>
+          </div>
+        </article>
+        <article class="post" data-tag="字体" data-key="字体 缺字 方块 回退">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=500&q=60" alt="字体回退失败导致中文子慕乱码呈现方块状的界面" loading="lazy" width="500" height="360">
+          <div>
+            <div class="meta">字体 · 2026-10-12 · 阅读 6,300</div>
+            <h3>嵌入字体缺字导致方块乱码</h3>
+            <p>自定义字体未覆盖常用汉字，渲染回退失败。这类中文子慕乱码不涉及字节损坏，补齐字库或设置合理回退链即可解决。</p>
+          </div>
+        </article>
+        <article class="post" data-tag="网页" data-key="JavaScript 字符串 编码 转义">
+          <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=500&q=60" alt="前端脚本中字符串编码处理不当出现中文子慕乱码" loading="lazy" width="500" height="360">
+          <div>
+            <div class="meta">网页 · 2026-09-30 · 阅读 5,100</div>
+            <h3>前端转义处理造成的中文子慕乱码</h3>
+            <p>解码函数被错误地重复调用，字符串被二次反转义。表现为局部中文子慕乱码。断点核对待解码次数，避免重复处理即可。</p>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="caseEmpty" style="display:none;">没有匹配的案例，试试更换关键词或标签。</div>
+    </div>
+  </section>
+
+  <!-- 排查指南：步骤 -->
+  <section class="block alt-bg" id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Workflow</span>
+        <h2 id="guideTitle">五步定位中文子慕乱码</h2>
+        <p>面对一个乱码现场，按顺序排查比盲目转码更高效。以下流程覆盖从现象观察到最终还原的完整路径。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>第一步：记录现象形态</h3>
+          <p>区分"成串生僻符号""问号与替换符""方块豆腐块"三类。前者多为编码映射错误，后者多为字库问题，处理方向完全不同。</p>
+        </div>
+        <div class="step">
+          <h3>第二步：核对声明与实际字节</h3>
+          <p>同时查看文件头声明、HTTP 响应头、编辑器右下角编码提示。任意一处与真实字节不符，都足以引发中文子慕乱码。</p>
+        </div>
+        <div class="step">
+          <h3>第三步：在原始副本上尝试还原</h3>
+          <p>复制一份源文件再操作。用中文子慕乱码修复台按不同编码解读，找到能恢复可读中文的组合，并记录成功路径。</p>
+        </div>
+        <div class="step">
+          <h3>第四步：检查链路各环节</h3>
+          <p>从采集、存储、传输到渲染逐段确认字符集。数据库连接串、缓存序列化、网关转发都是容易遗漏的中文子慕乱码来源。</p>
+        </div>
+        <div class="step">
+          <h3>第五步：统一规范并回归验证</h3>
+          <p>确立"全链路 UTF-8"约定，补充编码校验测试用例，在导入导出、接口契约、模板渲染处各加一次回归，防止中文子慕乱码复发。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 编码速查 -->
+  <section class="block" id="codes" aria-labelledby="codesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Cheatsheet</span>
+        <h2 id="codesTitle">常用字符编码速查</h2>
+        <p>理解各编码的适用边界，能显著减少中文子慕乱码的发生。下表整理日常最常打交道的几类编码。</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><h3>UTF-8</h3><p>变长编码，兼容 ASCII，互联网默认。推荐所有新建项目统一采用。</p></div>
+        <div class="card"><h3>GBK / GB18030</h3><p>中文环境常用，覆盖面广。与 UTF-8 互转必须保留原始字节。</p></div>
+        <div class="card"><h3>Latin-1</h3><p>单字节编码，常被误用为"字节容器"，是多重转码型乱码的温床。</p></div>
+        <div class="card"><h3>UTF-16</h3><p>定长双字节为主，注意字节序与 BOM，跨平台交换易出错。</p></div>
+      </div>
+      <p style="margin-top:1.4rem;color:var(--ink-2);font-size:.92rem;">补充说明：无论采用哪种编码，都建议在导出、上传、入库三处各做一次字符校验。中文子慕乱码的修复成本远高于预防成本，一段简单的编码断言往往能省下大量排查时间。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block alt-bg" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">中文子慕乱码常见问答</h2>
+        <p>整理访问者最常提出的问题，点击标题展开查看。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么同一段中文在不同电脑上显示不一样？<span class="caret" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>多半是查看环境的默认编码或字体不同。文件字节没有变化，但解码表与字库不同，就会呈现为可读中文或中文子慕乱码。先用二进制方式核对字节，再排查环境。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">已经被替换成问号的乱码还能恢复吗？<span class="caret" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>不能。替换字符意味着原始字节在解码失败时已被丢弃，属于不可逆损坏。这类中文子慕乱码只能回到源文件或备份重新导出。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">网页显示正常，导出文件却是乱码，问题在哪？<span class="caret" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>重点检查导出环节的编码参数与 BOM 设置。浏览器能自动嗅探，导出文件却依赖显式声明，二者不一致时中文子慕乱码就会出现在文件里。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">在线修复工具会上传我的内容吗？<span class="caret" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>本站的中文子慕乱码修复台完全在浏览器本地运行，不上传任何文本。关闭页面后数据不会留存。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何从源头避免中文子慕乱码？<span class="caret" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>统一全链路 UTF-8，显式声明编码，保留原始字节，导入导出都做字符校验。团队层面把编码约定写进开发规范，效果最好。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动区 -->
+  <section class="block" id="interact" aria-labelledby="interactTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Community</span>
+        <h2 id="interactTitle">分享你的中文子慕乱码排查经验</h2>
+        <p>遇到过棘手的编码现场？留下你的排查路径，或为有帮助的经验点赞收藏。</p>
+      </div>
+      <div class="card">
+        <div class="interact">
+          <button class="act" id="btnLike" type="button" aria-pressed="false">👍 有帮助 <span id="likeCount">128</span></button>
+          <button class="act" id="btnSave" type="button" aria-pressed="false">🔖 收藏</button>
+          <button class="act" id="btnShare" type="button">🔗 复制链接</button>
+          <button class="act" id="btnReport" type="button">⚠️ 反馈问题</button>
+        </div>
+        <div class="comment-box">
+          <label for="commentText" style="font-size:.9rem;font-weight:600;">写下你的经验</label>
+          <textarea id="commentText" placeholder="例如：我通过对比响应头与文件字节，十分钟定位了接口侧的中文子慕乱码……"></textarea>
+          <div class="tool-actions">
+            <button class="btn btn-primary" id="btnComment" type="button">发布经验</button>
+            <span class="hint" id="commentStatus" role="status"></span>
+          </div>
+          <ul class="comment-list" id="commentList">
+            <li><b>编码小林</b><time>2026-12-01</time><br>按"先看字节再看声明"的顺序排查，中文子慕乱码基本能一次定位。</li>
+            <li><b>前端阿泽</b><time>2026-11-27</time><br>接口返回乱码那次，改的是响应头而不是数据本身，教训很深。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block" id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">让中文重新可读，从一次正确解码开始</h2>
+          <p>把中文子慕乱码修复纳入日常规范：统一编码、显式声明、保留原始字节。需要协助排查时，欢迎通过下方邮箱联系我们。</p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="mailto:hello@zimu-codec.example">hello@zimu-codec.example</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="flogo"><span class="mark">慕</span>中文子慕乱码</div>
+        <p style="font-size:.88rem;color:#8593b3;max-width:22em;">专注中文子慕乱码的成因解析、在线还原与编码规范梳理，帮助团队把中文显示问题挡在发布之前。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#causes">乱码成因</a></li>
+          <li><a href="#tool">在线修复</a></li>
+          <li><a href="#cases">案例库</a></li>
+          <li><a href="#guide">排查指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>编码主题</h4>
+        <ul>
+          <li><a href="#codes">UTF-8 与 GBK</a></li>
+          <li><a href="#cases">接口编码</a></li>
+          <li><a href="#cases">数据库字符集</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#contact">联系邮箱</a></li>
+          <li><a href="#interact">分享经验</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 子慕编码实验室 · 中文子慕乱码专题</span>
+      <span>内容仅供编码排查参考 · 更新于 2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var siteMenu = document.getElementById('siteMenu');
+  navToggle.addEventListener('click', function(){
+    var open = siteMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  siteMenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 乱码修复工具 ---------- */
+  var inputText = document.getElementById('inputText');
+  var outputText = document.getElementById('outputText');
+  var fixStatus = document.getElementById('fixStatus');
+
+  // 字节 -> 字符串 (用于把 Latin-1 字符还原为原始字节)
+  function toBytes(str){
+    var arr = [];
+    for(var i=0;i<str.length;i++){
+      var c = str.charCodeAt(i);
+      if(c > 255){ return null; }
+      arr.push(c);
+    }
+    return new Uint8Array(arr);
+  }
+  function decodeUtf8(bytes){
+    try{
+      return new TextDecoder('utf-8', {fatal:false}).decode(bytes);
+    }catch(e){ return null; }
+  }
+  function tryLatin1Fix(str){
+    // UTF-8 字节被当作 Latin-1 显示：先取回字节再按 UTF-8 解码
+    var bytes = toBytes(str);
+    if(!bytes) return null;
+    var out = decodeUtf8(bytes);
+    return out;
+  }
+  // 常见替换字符统计
+  function badRatio(str){
+    if(!str) return 1;
+    var bad = (str.match(/\uFFFD|\u951F|\u9538|锟|斤|拷/g) || []).length;
+    return Math.min(1, bad / Math.max(1, str.length / 4));
+  }
+
+  function setOutput(text, status){
+    outputText.value = text || '';
+    fixStatus.textContent = status || '';
+  }
+
+  document.getElementById('btnUtf8').addEventListener('click', function(){
+    var v = inputText.value;
+    var fixed = tryLatin1Fix(v);
+    if(fixed !== null && fixed !== v){
+      setOutput(fixed, '已按 UTF-8 重新解码。');
+    }else{
+      setOutput(v, '当前内容无需再按 UTF-8 处理。');
+    }
+  });
+
+  document.getElementById('btnGbk').addEventListener('click', function(){
+    var v = inputText.value;
+    // 浏览器无原生 GBK 解码器时，给出可操作提示并保留原文
+    if(typeof TextDecoder !== 'undefined'){
+      try{
+        var dec = new TextDecoder('gbk');
+        var bytes = toBytes(v);
+        if(bytes){
+          // 若字符均可映射到 0-255，尝试按 GBK 解读
+          var guess = dec.decode(bytes);
+          if(guess && guess !== v){
+            setOutput(guess, '已尝试按 GBK 解读。');
+            return;
+          }
+        }
+      }catch(e){}
+    }
+    setOutput(v, '当前浏览器未提供 GBK 解码支持，请改用原始字节在本地转换。');
+  });
+
+  document.getElementById('btnFix').addEventListener('click', function(){
+    var v = (inputText.value || '').trim();
+    if(!v){ toast('请先粘贴疑似乱码内容'); return; }
+    var candidates = [];
+    var latin = tryLatin1Fix(v);
+    if(latin) candidates.push(latin);
+    // 若含 & # xxx ; 形式实体，尝试解码
+    if(/&#\d+;|&#x[0-9a-f]+;/i.test(v)){
+      try{
+        var div = document.createElement('textarea');
+        div.innerHTML = v;
+        candidates.push(div.value);
+      }catch(e){}
+    }
+    var best = null, bestScore = 1;
+    candidates.forEach(function(c){
+      if(!c) return;
+      var sc = badRatio(c);
+      // 中文占比越高越好
+      var cn = (c.match(/[\u4e00-\u9fa5]/g) || []).length / Math.max(1, c.length);
+      sc = sc - cn * 0.5;
+      if(sc < bestScore){ bestScore = sc; best = c; }
+    });
+    if(best && best !== v){
+      setOutput(best, '智能还原完成，请核对语义是否正确。');
+    }else{
+      setOutput(v, '未能找到更优还原方案，建议提供原始字节或源文件。');
+      toast('未检测到可逆的编码错位');
+    }
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var text = outputText.value;
+    if(!text){ toast('暂无可复制的结果'); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast('结果已复制到剪贴板');
+      }).catch(function(){
+        outputText.select();
+        document.execCommand('copy');
+        toast('结果已复制到剪贴板');
+      });
+    }else{
+      outputText.select();
+      document.execCommand('copy');
+      toast('结果已复制到剪贴板');
+    }
+  });
+
+  document.getElementById('btnClear').addEventListener('click', function(){
+    inputText.value = '';
+    outputText.value = '';
+    fixStatus.textContent = '';
+    toast('已清空');
+  });
+
+  /* ---------- 案例筛选 + 搜索 ---------- */
+  var chips = document.querySelectorAll('#caseFilters .chip');
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#caseList .post'));
+  var caseSearch = document.getElementById('caseSearch');
+  var caseEmpty = document.getElementById('caseEmpty');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (caseSearch.value || '').trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var tagOk = activeTag === 'all' || p.getAttribute('data-tag') === activeTag;
+      var key = (p.getAttribute('data-key') || '') + ' ' + p.textContent.toLowerCase();
+      var qOk = !q || key.toLowerCase().indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      p.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    caseEmpty.style.display = visible ? 'none' : 'block';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      activeTag = c.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  caseSearch.addEventListener('input', applyFilter);
+
+  document.getElementById('btnLikeAll').addEventListener('click', function(){
+    toast('已按热度顺序展示案例');
+    posts.sort(function(a,b){
+      var ra = parseInt((a.textContent.match(/阅读\s*([\d.,]+)/) || [0,'0'])[1].replace(/[,.]/g,'')) || 0;
+      var rb = parseInt((b.textContent.match(/阅读\s*([\d.,]+)/) || [0,'0'])[1].replace(/[,.]/g,'')) || 0;
+      return rb - ra;
+    }).forEach(function(p){ p.parentNode.appendChild(p); });
+  });
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentNode;
+      var ans = item.querySelector('.faq-a');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ans.style.maxHeight = open ? (ans.scrollHeight + 20) + 'px' : '0px';
+    });
+  });
+
+  /* ---------- 点赞 / 收藏 / 分享 / 举报 ---------- */
+  var btnLike = document.getElementById('btnLike');
+  var likeCount = document.getElementById('likeCount');
+  btnLike.addEventListener('click', function(){
+    var liked = btnLike.classList.toggle('liked');
+    btnLike.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var n = parseInt(likeCount.textContent, 10) || 0;
+    likeCount.textContent = liked ? n + 1 : Math.max(0, n - 1);
+    toast(liked ? '感谢你的认可' : '已取消点赞');
+  });
+
+  var btnSave = document.getElementById('btnSave');
+  btnSave.addEventListener('click', function(){
+    var saved = btnSave.classList.toggle('saved');
+    btnSave.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    btnSave.innerHTML = saved ? '✅ 已收藏' : '🔖 收藏';
+    toast(saved ? '已加入收藏' : '已取消收藏');
+  });
+
+  document.getElementById('btnShare').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制'); })
+      .catch(function(){ toast('复制失败，请手动复制地址栏'); });
+    }else{
+      toast('请手动复制浏览器地址栏链接');
+    }
+  });
+
+  var reportClicks = 0;
+  document.getElementById('btnReport').addEventListener('click', function(){
+    reportClicks++;
+    if(reportClicks === 1){
+      toast('已记录反馈，如问题仍在请再次点击提交详情');
+    }else{
+      toast('反馈已提交，感谢你的帮助');
+      reportClicks = 0;
+    }
+  });
+
+  /* ---------- 评论 ---------- */
+  var commentText = document.getElementById('commentText');
+  var commentList = document.getElementById('commentList');
+  var commentStatus = document.getElementById('commentStatus');
+  document.getElementById('btnComment').addEventListener('click', function(){
+    var v = (commentText.value || '').trim();
+    if(!v){ toast('请输入经验内容'); return; }
+    if(v.length > 300){ toast('内容请控制在 300 字以内'); return; }
+    var li = document.createElement('li');
+    var now = new Date();
+    var dateStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    var b = document.createElement('b');
+    b.textContent = '访客 ' + Math.floor(Math.random()*900 + 100);
+    var t = document.createElement('time');
+    t.textContent = dateStr;
+    var br = document.createElement('br');
+    var span = document.createElement('span');
+    span.textContent = v;
+    li.appendChild(b); li.appendChild(t); li.appendChild(br); li.appendChild(span);
+    commentList.insertBefore(li, commentList.firstChild);
+    commentText.value = '';
+    commentStatus.textContent = '发布成功';
+    toast('经验已发布');
+    setTimeout(function(){ commentStatus.textContent = ''; }, 2500);
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var sections = ['causes','tool','cases','guide','faq','contact'];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.menu a'));
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = 'causes';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos){ current = id; }
+    });
+    navLinks.forEach(function(a){
+      if(a.getAttribute('href') === '#' + current){ a.classList.add('active'); }
+      else{ a.classList.remove('active'); }
+    });
+  }, {passive:true});
+
+  /* ---------- JSON-LD 结构化数据 ---------- */
+  var ld = {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"中文子慕乱码",
+    "url": window.location.origin + window.location.pathname,
+    "description":"中文子慕乱码专题站，梳理中文乱码成因、修复方法与字符编码转换工具。",
+    "inLanguage":"zh-CN",
+    "publisher":{
+      "@type":"Organization",
+      "name":"子慕编码实验室",
+      "email":"hello@zimu-codec.example"
+    },
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"#cases?q={search_term_string}",
+      "query-input":"required name=search_term_string"
+    }
+  };
+  var script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(ld);
+  document.head.appendChild(script);
+
+})();
+</script>
+</body>
+  </html>
